@@ -87,6 +87,18 @@ node track_funding.mjs --states CA,TX --industries "Other Technology,Biotechnolo
 
 ---
 
+## Tutorials, Demos & Pre-Configured Examples
+
+- **Step-by-step Tutorial (Dev.to):** [How to Track Newly Funded US Startups Daily from SEC Form D Filings (Before Crunchbase)](https://dev.to/brianliwei/how-to-track-newly-funded-us-startups-daily-from-sec-form-d-filings-before-crunchbase-2a3p)
+- **Channel & Updates:** [YouTube (`@openregistrylabs`)](https://youtube.com/shorts/Un3fNAGkOHA) · [X (`@BLi_SH`)](https://x.com/BLi_SH/status/2138526043069948172)
+- **Official MCP Registry:** `io.github.BrianLiWei/sec-form-d-startup-leads` ([Open Registry MCP Hub](https://github.com/BrianLiWei/open-registry-mcp))
+- **Pre-Configured Apify Example Tasks:**
+  - [Newly Funded California Tech Startups (Form D)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/california-tech-startup-funding-leads)
+  - [US Biotech & Healthcare Form D Filings](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-biotech-healthcare-form-d-filings)
+  - [Weekly US Seed & Series A Startup Leads ($1M+)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/weekly-us-seed-series-a-startup-leads)
+
+---
+
 ## More Open Registry Labs Data APIs
 
 - [SAM.gov Federal Contracts & RFP Leads (No Login)](https://apify.com/open-registry-labs/us-sam-gov-contracts)
