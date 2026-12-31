@@ -90,7 +90,9 @@ node track_funding.mjs --states CA,TX --industries "Other Technology,Biotechnolo
 ## Tutorials, Demos & Pre-Configured Examples
 
 - **Step-by-step Tutorial (Dev.to):** [How to Track Newly Funded US Startups Daily from SEC Form D Filings (Before Crunchbase)](https://dev.to/brianliwei/how-to-track-newly-funded-us-startups-daily-from-sec-form-d-filings-before-crunchbase-2a3p)
-- **Channel & Updates:** [YouTube (`@openregistrylabs`)](https://youtube.com/shorts/Un3fNAGkOHA) · [X (`@BLi_SH`)](https://x.com/BLi_SH/status/2138526043069948172)
+- **30s Video Demo (Video #2):** [YouTube Shorts (`@openregistrylabs`)](https://youtube.com/shorts/yy1k1GTmJ2A) · [X (`@BLi_SH`)](https://x.com/BLi_SH/status/2138554383671656670)
+- **Free AI Agent Skill (Agensi.io):** [SEC Form D Startup Funding Leads ($0)](https://www.agensi.io/skills/sec-form-d-startup-funding-leads)
+- **Glama MCP Directory:** [Healthy · TDQS A](https://glama.ai/mcp/connectors/io.github.BrianLiWei/sec-form-d-startup-leads)
 - **Official MCP Registry:** `io.github.BrianLiWei/sec-form-d-startup-leads` ([Open Registry MCP Hub](https://github.com/BrianLiWei/open-registry-mcp))
 - **Pre-Configured Apify Example Tasks:**
   - [Newly Funded California Tech Startups (Form D)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/california-tech-startup-funding-leads)
