@@ -1,0 +1,45 @@
+name: Daily SEC Form D Funding Digest
+
+on:
+  schedule:
+    - cron: '30 13 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: 'Days back to search'
+        required: false
+        default: '3'
+      min_sold:
+        description: 'Minimum amount sold (USD)'
+        required: false
+        default: '250000'
+      max_results:
+        description: 'Max leads to fetch'
+        required: false
+        default: '25'
+
+jobs:
+  track-funding:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch newly funded operating startups
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          python3 track_funding.py \
+            --lookback-days "${{ github.event.inputs.lookback_days || '3' }}" \
+            --min-sold "${{ github.event.inputs.min_sold || '250000' }}" \
+            --equity-only \
+            --max-results "${{ github.event.inputs.max_results || '25' }}"
+      - name: Upload CSV and Markdown digest
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-form-d-funding-digest
+          path: |
+            sec_form_d_leads.csv
+            sec_form_d_digest.md
+          retention-days: 30
