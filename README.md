@@ -1,3 +1,5 @@
+<img src="assets/icon.png" alt="SEC Form D Startup Funding Tracker" width="72" />
+
 # SEC Form D Startup Funding Tracker (Excludes Hedge Funds & SPVs)
 
 Track **newly funded US operating startups** within hours of their official **SEC EDGAR Form D** XML filing — complete with **raised amounts, offering sizes, investor counts, phone numbers, street addresses, CEO/executive names, and a 0–100 Lead Score**.
