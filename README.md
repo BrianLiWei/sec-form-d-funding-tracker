@@ -4,7 +4,7 @@
 
 Track **newly funded US operating startups** within hours of their official **SEC EDGAR Form D** XML filing — complete with **raised amounts, offering sizes, investor counts, phone numbers, street addresses, CEO/executive names, and a 0–100 Lead Score**.
 
-Powered by the [`open-registry-labs/sec-form-d-startup-leads`](https://apify.com/open-registry-labs/sec-form-d-startup-leads) Apify Actor (automatically skips `Pooled Investment Fund` hedge funds, PE funds, and SPVs so you only pay for real operating companies).
+Powered by the [`open-registry-labs/sec-form-d-startup-leads`](https://apify.com/open-registry-labs/sec-form-d-startup-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=hero_actor) Apify Actor (automatically skips `Pooled Investment Fund` hedge funds, PE funds, and SPVs so you only pay for real operating companies).
 
 > **Free to try:** Apify includes **$5/month in free credits** (no credit card required) — enough for **~1,666 validated startup funding leads** per month (~$3.00 / 1,000 leads, down to $2.10 / 1,000 on Gold+).
 
@@ -22,7 +22,7 @@ Powered by the [`open-registry-labs/sec-form-d-startup-leads`](https://apify.com
 ## Quick Start
 
 ### 1. Get a free Apify API Token
-Create a free account on [Apify](https://apify.com/open-registry-labs/sec-form-d-startup-leads), open **Settings → API & Integrations**, and export your token:
+Create a free account on [Apify](https://apify.com/open-registry-labs/sec-form-d-startup-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=setup_signup), open **Settings → API & Integrations**, and export your token:
 
 ```bash
 export APIFY_TOKEN="your_apify_token_here"
@@ -95,18 +95,18 @@ node track_funding.mjs --states CA,TX --industries "Other Technology,Biotechnolo
 - **Glama MCP Directory:** [Healthy · TDQS A](https://glama.ai/mcp/connectors/io.github.BrianLiWei/sec-form-d-startup-leads)
 - **Official MCP Registry:** `io.github.BrianLiWei/sec-form-d-startup-leads` ([Open Registry MCP Hub](https://github.com/BrianLiWei/open-registry-mcp))
 - **Pre-Configured Apify Example Tasks:**
-  - [Newly Funded California Tech Startups (Form D)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/california-tech-startup-funding-leads)
-  - [US Biotech & Healthcare Form D Filings](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-biotech-healthcare-form-d-filings)
-  - [Weekly US Seed & Series A Startup Leads ($1M+)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/weekly-us-seed-series-a-startup-leads)
+  - [Newly Funded California Tech Startups (Form D)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/california-tech-startup-funding-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=example_ca_tech)
+  - [US Biotech & Healthcare Form D Filings](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/us-biotech-healthcare-form-d-filings?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=example_biotech)
+  - [Weekly US Seed & Series A Startup Leads ($1M+)](https://apify.com/open-registry-labs/sec-form-d-startup-leads/examples/weekly-us-seed-series-a-startup-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=example_seed_series_a)
 
 ---
 
 ## More Open Registry Labs Data APIs
 
-- [SAM.gov Federal Contracts & RFP Leads (No Login)](https://apify.com/open-registry-labs/us-sam-gov-contracts)
-- [US Building, Solar & Construction Permits (6 Metros)](https://apify.com/open-registry-labs/us-building-solar-permits)
-- [US Healthcare NPI Registry Leads (CMS)](https://apify.com/open-registry-labs/us-healthcare-npi-leads)
-- [UK Visa Sponsor Register Search](https://apify.com/open-registry-labs/uk-visa-sponsor-leads)
+- [SAM.gov Federal Contracts & RFP Leads (No Login)](https://apify.com/open-registry-labs/us-sam-gov-contracts?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=cross_sell_sam_gov)
+- [US Building, Solar & Construction Permits (6 Metros)](https://apify.com/open-registry-labs/us-building-solar-permits?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=cross_sell_permits)
+- [US Healthcare NPI Registry Leads (CMS)](https://apify.com/open-registry-labs/us-healthcare-npi-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=cross_sell_npi)
+- [UK Visa Sponsor Register Search](https://apify.com/open-registry-labs/uk-visa-sponsor-leads?utm_source=github&utm_medium=readme&utm_campaign=sec_form_d_repo&utm_content=cross_sell_uk_visa)
 
 ---
 
