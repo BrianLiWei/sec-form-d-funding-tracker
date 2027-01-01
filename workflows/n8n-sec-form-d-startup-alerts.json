@@ -1,6 +1,65 @@
 {
-  "name": "SEC Form D Daily Startup Funding Alerts (Open Registry Labs)",
+  "name": "SEC Form D Startup Funding Alerts & Digest (Open Registry Labs)",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. Overview & Setup (2 minutes)\n\nDiscover newly funded US operating startups directly from official **SEC EDGAR Form D** XML filings every weekday at 8:30 AM \u2014 often weeks before Crunchbase or press coverage.\n\n### Required Environment Variables\n- **`APIFY_TOKEN`**: Free Apify account ($5/mo credits cover ~1,666 Form D startup leads/month).\n- **`ALERT_WEBHOOK_URL`**: Slack, Discord, HubSpot, or outbound CRM webhook.\n\nClick **Run Manually to Test** once before enabling the weekday schedule.",
+        "height": 300,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-sec-1",
+      "name": "Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        100,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Clean Filtering & Dedupe\n\nAdjust `lookbackDays`, `minAmountSoldUsd`, `equityOnly`, `maxResults`, and `highScoreThreshold` inside **Configure Search Filters**.\n\n- Keep **`excludePooledInvestmentFunds: true`** to strip out the 70%+ hedge funds, LPs, and SPVs.\n- **Deduplicate Records** removes duplicate issuer `cik` filings.\n- **Score & Format Lead** assigns `priorityTier` and formats executive names, phone numbers, and EDGAR filing URLs.",
+        "height": 300,
+        "width": 440,
+        "color": 5
+      },
+      "id": "sticky-sec-2",
+      "name": "Dedupe & Scoring Logic",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        570,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Priority Routing & Disclaimer\n\n- **True (`HIGH`)**: Sends immediate Slack/CRM alert for top-scoring funded startups ready for outbound research.\n- **False (`STANDARD`)**: Batches remaining filings via **Aggregate Digest Batch** into one clean daily digest.\n\nOptional Actor filters include `states` (two-letter codes) and `industryGroups` (for example `Other Technology`, `Biotechnology`, `Health Care`).\n\n*Independent tool reading public SEC EDGAR filings; not affiliated with or endorsed by the SEC. Docs: https://brianliwei.github.io/*",
+        "height": 300,
+        "width": 460,
+        "color": 6
+      },
+      "id": "sticky-sec-3",
+      "name": "Routing & Disclaimer",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-sec",
+      "name": "Run Manually to Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        410
+      ]
+    },
     {
       "parameters": {
         "rule": {
@@ -12,11 +71,67 @@
           ]
         }
       },
-      "id": "schedule-trigger-sec",
+      "id": "schedule-sec",
       "name": "Weekday 8:30 AM Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 300]
+      "position": [
+        120,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-sec-1",
+              "name": "lookbackDays",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "assign-sec-2",
+              "name": "excludePooledInvestmentFunds",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "assign-sec-3",
+              "name": "equityOnly",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "assign-sec-4",
+              "name": "minAmountSoldUsd",
+              "value": 250000,
+              "type": "number"
+            },
+            {
+              "id": "assign-sec-5",
+              "name": "maxResults",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "assign-sec-6",
+              "name": "highScoreThreshold",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config-sec",
+      "name": "Configure Search Filters",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        360,
+        490
+      ]
     },
     {
       "parameters": {
@@ -37,16 +152,47 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"lookbackDays\": 2,\n  \"excludePooledInvestmentFunds\": true,\n  \"equityOnly\": true,\n  \"minAmountSoldUsd\": 250000,\n  \"maxResults\": 30\n}",
+        "jsonBody": "={{ JSON.stringify({ lookbackDays: Number($json.lookbackDays), excludePooledInvestmentFunds: $json.excludePooledInvestmentFunds, equityOnly: $json.equityOnly, minAmountSoldUsd: Number($json.minAmountSoldUsd), maxResults: Number($json.maxResults) }) }}",
         "options": {
           "timeout": 120000
         }
       },
       "id": "http-fetch-sec",
-      "name": "Fetch SEC Form D Startups",
+      "name": "Fetch Live Records",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300]
+      "position": [
+        600,
+        490
+      ]
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "cik",
+        "options": {}
+      },
+      "id": "dedupe-sec",
+      "name": "Deduplicate Records",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        840,
+        490
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const threshold = Number($('Configure Search Filters').first().json.highScoreThreshold || 75);\nreturn items.map(({ json }) => {\n  const score = Number(json.leadScore || 0);\n  const sold = Math.round(Number(json.totalAmountSoldUsd || 0)).toLocaleString('en-US');\n  const tier = score >= threshold ? 'HIGH' : 'STANDARD';\n  const formattedText = `*[Form D ${tier} | Score ${score}]* ${json.companyName || 'Unknown'} (${json.state || 'N/A'})\\nIndustry: ${json.industryGroup || 'N/A'} | Sold: $${sold}\\nExec: ${json.primaryExecutiveName || 'N/A'} (${json.primaryExecutiveTitle || 'N/A'}) | Phone: ${json.phoneNumber || 'N/A'}\\n${json.edgarFilingUrl || ''}`;\n  return {\n    json: {\n      ...json,\n      priorityTier: tier,\n      digestLine: `- ${json.companyName || 'Unknown'} (${json.state || 'N/A'}) \u2014 $${sold} raised (Score ${score})`,\n      formattedText\n    }\n  };\n});"
+      },
+      "id": "code-format-sec",
+      "name": "Score & Format Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        490
+      ]
     },
     {
       "parameters": {
@@ -58,23 +204,26 @@
           },
           "conditions": [
             {
-              "id": "score-threshold",
-              "leftValue": "={{ $json.leadScore }}",
-              "rightValue": 75,
+              "id": "tier-high-sec",
+              "leftValue": "={{ $json.priorityTier }}",
+              "rightValue": "HIGH",
               "operator": {
-                "type": "number",
-                "operation": "gte"
+                "type": "string",
+                "operation": "equals"
               }
             }
           ],
           "combinator": "and"
         }
       },
-      "id": "if-high-score-sec",
-      "name": "Lead Score >= 75",
+      "id": "if-priority-sec",
+      "name": "High-Priority Lead?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [720, 300]
+      "position": [
+        1320,
+        490
+      ]
     },
     {
       "parameters": {
@@ -82,49 +231,151 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: `*[Form D | Score ${$json.leadScore}]* ${$json.companyName} (${$json.state || 'N/A'})\\nIndustry: ${$json.industryGroup || 'N/A'} | Sold: $${Math.round($json.totalAmountSoldUsd || 0).toLocaleString('en-US')}\\nExec: ${$json.primaryExecutiveName || 'N/A'} (${$json.primaryExecutiveTitle || 'N/A'}) | Phone: ${$json.phoneNumber || 'N/A'}\\n${$json.edgarFilingUrl}` }) }}",
+        "jsonBody": "={{ JSON.stringify({ text: $json.formattedText }) }}",
         "options": {}
       },
-      "id": "http-alert-webhook-sec",
-      "name": "Send Slack or CRM Webhook",
+      "id": "http-alert-sec",
+      "name": "Send Immediate Alert",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [980, 260]
+      "position": [
+        1580,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "digestLine"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "agg-digest-sec",
+      "name": "Aggregate Digest Batch",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `*SEC Form D Standard Startup Digest (${($json.digestLine || []).length} items)*\\n` + ($json.digestLine || []).slice(0, 20).join('\\n') }) }}",
+        "options": {}
+      },
+      "id": "http-digest-sec",
+      "name": "Send Digest Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1820,
+        600
+      ]
     }
   ],
   "connections": {
+    "Run Manually to Test": {
+      "main": [
+        [
+          {
+            "node": "Configure Search Filters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Weekday 8:30 AM Schedule": {
       "main": [
         [
           {
-            "node": "Fetch SEC Form D Startups",
+            "node": "Configure Search Filters",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch SEC Form D Startups": {
+    "Configure Search Filters": {
       "main": [
         [
           {
-            "node": "Lead Score >= 75",
+            "node": "Fetch Live Records",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Lead Score >= 75": {
+    "Fetch Live Records": {
       "main": [
         [
           {
-            "node": "Send Slack or CRM Webhook",
+            "node": "Deduplicate Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate Records": {
+      "main": [
+        [
+          {
+            "node": "Score & Format Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score & Format Lead": {
+      "main": [
+        [
+          {
+            "node": "High-Priority Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High-Priority Lead?": {
+      "main": [
+        [
+          {
+            "node": "Send Immediate Alert",
             "type": "main",
             "index": 0
           }
         ],
-        []
+        [
+          {
+            "node": "Aggregate Digest Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Digest Batch": {
+      "main": [
+        [
+          {
+            "node": "Send Digest Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
