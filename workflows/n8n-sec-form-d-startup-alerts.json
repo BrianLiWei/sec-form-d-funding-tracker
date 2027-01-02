@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## 1. Overview & Setup (2 minutes)\n\nDiscover newly funded US operating startups directly from official **SEC EDGAR Form D** XML filings every weekday at 8:30 AM \u2014 often weeks before Crunchbase or press coverage.\n\n### Required Environment Variables\n- **`APIFY_TOKEN`**: Free Apify account ($5/mo credits cover ~1,666 Form D startup leads/month).\n- **`ALERT_WEBHOOK_URL`**: Slack, Discord, HubSpot, or outbound CRM webhook.\n\nClick **Run Manually to Test** once before enabling the weekday schedule.",
+        "content": "## 1. Overview & Setup (2 minutes)\n\nDiscover newly funded US operating startups directly from official **SEC EDGAR Form D** XML filings every weekday at 8:30 AM \u2014 often weeks before Crunchbase or press coverage.\n\n### Required Environment Variables\n- **`APIFY_TOKEN`**: Free Apify account ($5/mo credits cover ~1,666 Form D startup leads/month).\n- **`ALERT_WEBHOOK_URL`**: Slack, Discord, HubSpot, or outbound CRM webhook (auto-detects Slack `{ text }` vs standard Discord `{ content }`, \u22642000 chars).\n\nClick **Run Manually to Test** once before enabling the weekday schedule.",
         "height": 300,
         "width": 440,
         "color": 4
@@ -231,7 +231,7 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: $json.formattedText }) }}",
+        "jsonBody": "={{ JSON.stringify(/discord(?:app)?\\.com\\/api\\/webhooks\\//i.test($env.ALERT_WEBHOOK_URL || '') && !/\\/slack\\/?$/i.test($env.ALERT_WEBHOOK_URL || '') ? { content: String($json.formattedText || '').slice(0, 1990) } : { text: String($json.formattedText || '') }) }}",
         "options": {}
       },
       "id": "http-alert-sec",
@@ -269,7 +269,7 @@
         "url": "={{ $env.ALERT_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: `*SEC Form D Standard Startup Digest (${($json.digestLine || []).length} items)*\\n` + ($json.digestLine || []).slice(0, 20).join('\\n') }) }}",
+        "jsonBody": "={{ JSON.stringify(/discord(?:app)?\\.com\\/api\\/webhooks\\//i.test($env.ALERT_WEBHOOK_URL || '') && !/\\/slack\\/?$/i.test($env.ALERT_WEBHOOK_URL || '') ? { content: (`*SEC Form D Standard Startup Digest (${($json.digestLine || []).length} items)*\\n` + ($json.digestLine || []).slice(0, 20).join('\\n')).slice(0, 1990) } : { text: `*SEC Form D Standard Startup Digest (${($json.digestLine || []).length} items)*\\n` + ($json.digestLine || []).slice(0, 20).join('\\n') }) }}",
         "options": {}
       },
       "id": "http-digest-sec",
